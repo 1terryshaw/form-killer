@@ -1,0 +1,68 @@
+# Playbook: Directory claim flow (our own directories — the dogfood target)
+# Covers: claiming an existing listing + the /list-your-business self-serve
+# creation flow on empire directory properties.
+name: directory-claim-flow
+title: "Claim your Do I Need A… listing"
+version: 1
+hosts:
+  - "*.doineeda*.com"
+  - "*.doineeda*.ca"
+  - "*.doineeda*.org"
+  - "canadaforyou.ca"
+purpose: >
+  Claim an existing business listing (or submit a new one) without hand-typing
+  your details into yet another claim form.
+inputs:
+  - key: owner_name
+    label: "Your contact name"
+  - key: owner_email
+    label: "Your email (magic-link sign-in + claim contact)"
+  - key: business_name
+    label: "Business name"
+  - key: business_phone
+    label: "Business phone"
+  - key: business_website
+    label: "Business website (optional)"
+  - key: google_business_url
+    label: "Google Business Profile link (optional)"
+steps:
+  - id: open-claim
+    action: navigate
+    note: "Start on the listing's page and use its Claim this business link, or open /list-your-business for a new listing."
+  - id: claim-form
+    action: fill
+    note: >
+      On the current Do I Need A… sites the claim form asks only for your
+      business email — the rest of your details are completed in your
+      portal after sign-in, so the other fields reporting "not matched"
+      there is expected, not a failure. Fuller claim forms (some legacy
+      properties) take the name, phone, website and GBP fields as well.
+    fields:
+      - intent: "contact name"
+        label_patterns: ["your name", "full name", "contact name"]
+        value: "{{owner_name}}"
+      - intent: "business name"
+        label_patterns: ["business name", "company name", "business"]
+        value: "{{business_name}}"
+      - intent: "email"
+        label_patterns: ["email"]
+        value: "{{owner_email}}"
+      - intent: "phone"
+        label_patterns: ["phone"]
+        value: "{{business_phone}}"
+      - intent: "website"
+        label_patterns: ["website", "web site"]
+        value: "{{business_website}}"
+      - intent: "google business profile"
+        label_patterns: ["google business profile", "google business", "gbp", "google listing"]
+        value: "{{google_business_url}}"
+    human_step: "Submit the claim / send the magic link — Form Killer stops here."
+  - id: verify-link
+    action: manual
+    note: >
+      The claim completes from the emailed magic link (opens your portal).
+      On empire-platform tenants, completing the claim auto-generates the
+      listing's Pro Page draft preview — nothing to fill.
+torture_notes:
+  - "Claim forms differ per legacy app (some use /api/claim, some owner/auth) — field intents, not selectors, carry the playbook."
+  - "Already-claimed listings answer already_claimed; the playbook stops and reports instead of retrying."

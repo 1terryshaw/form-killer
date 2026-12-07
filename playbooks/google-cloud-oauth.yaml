@@ -1,0 +1,61 @@
+# Playbook: Google Cloud project + OAuth / API setup
+# The setup every integration demands: create project, enable APIs, build the
+# OAuth consent screen, mint a client. Dozens of fields, four consoles deep.
+name: google-cloud-oauth
+title: "Create a Google Cloud project and OAuth sign-in"
+version: 1
+hosts:
+  - "console.cloud.google.com"
+purpose: >
+  Walk a fresh Google Cloud project to a working OAuth client with the
+  repetitive fields filled, leaving creation/consent confirmations to the
+  human.
+inputs:
+  - key: project_name
+    label: "Project name"
+  - key: app_name
+    label: "OAuth consent screen app name"
+  - key: support_email
+    label: "User support email"
+  - key: authorized_domain
+    label: "Authorized domain (e.g. example.com)"
+  - key: redirect_uri
+    label: "Authorized redirect URI"
+steps:
+  - id: create-project
+    action: fill
+    note: "Console header → project picker → New Project."
+    fields:
+      - intent: "project name"
+        label_patterns: ["project name", "name"]
+        value: "{{project_name}}"
+    human_step: "Click Create — project creation is a commit."
+  - id: consent-screen
+    action: fill
+    note: "APIs & Services → OAuth consent screen now lands in Google Auth Platform. 'Get started' opens a four-step Project configuration: App Information → Audience → Contact Information → Finish. Authorized domains are NOT in the wizard — afterwards they live under Branding → App domain → Authorised domains (the console spells it 'Authorised')."
+    fields:
+      - intent: "app name"
+        label_patterns: ["app name"]
+        value: "{{app_name}}"
+      - intent: "user support email"
+        label_patterns: ["user support email", "support email"]
+        value: "{{support_email}}"
+      - intent: "authorized domain"
+        label_patterns: ["authorized domains", "authorised domains", "domain"]
+        value: "{{authorized_domain}}"
+    human_step: "Continue through each wizard step and click Create on Finish — configuration creation is a commit."
+  - id: oauth-client
+    action: fill
+    note: "Google Auth Platform → Clients → + Create client. (The old APIs & Services → Credentials → Create Credentials path is retired.)"
+    fields:
+      - intent: "client name"
+        label_patterns: ["name"]
+        value: "{{app_name}}"
+      - intent: "authorized redirect uri"
+        label_patterns: ["authorized redirect uris", "redirect uri"]
+        value: "{{redirect_uri}}"
+    human_step: "Click Create — the client secret shown next is a credential: copy it into the vault yourself; Form Killer never reads or stores it."
+torture_notes:
+  - "API enablement is a list of individual Enable buttons (commit-classified): the playbook navigates and highlights, the human enables."
+  - "Billing-account linking is a Pay-class action: always a human step."
+  - "Console URLs carry the project in the query string (?project=...) — playbooks must not hardcode project ids."

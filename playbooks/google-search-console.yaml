@@ -1,0 +1,36 @@
+# Playbook: Google Search Console property setup
+# Adding properties and prepping verification for every new site/domain —
+# small forms, endless repetition across a fleet.
+name: google-search-console
+title: "Add your site to Google Search Console"
+version: 1
+hosts:
+  - "search.google.com"
+purpose: >
+  Add a Search Console property (domain or URL-prefix) and get it to the
+  verification step with the repetitive parts filled.
+inputs:
+  - key: property
+    label: "Domain or URL to add (e.g. example.com or https://www.example.com/)"
+steps:
+  - id: add-property
+    action: fill
+    note: "Property picker → Add property → 'Add a website', which then offers the Domain / URL prefix choice. Choose Domain for fleet properties (one verification covers subdomains), URL prefix for one-offs."
+    fields:
+      - intent: "domain or url"
+        label_patterns: ["domain", "url", "enter domain"]
+        value: "{{property}}"
+    human_step: "Click Continue — property creation is a commit."
+  - id: dns-verification-prep
+    action: manual
+    note: >
+      For Domain properties Google shows a TXT record to add at the DNS host.
+      Form Killer displays it in the panel as a human step with the exact
+      host/value; the human (or the registrar tooling) adds the record, waits
+      for propagation, and clicks Verify themselves.
+    human_step: "Add the TXT record at the registrar and click Verify."
+torture_notes:
+  - "Removing an UNVERIFIED property: Settings → Remove property is unreachable (selecting the property reopens the verification dialog); use the verification dialog's own REMOVE PROPERTY button instead."
+  - "Verification ownership is account-bound: the playbook runs only in the session that should own the property."
+  - "Domain-property TXT values change per property — never reuse one from a previous run."
+  - "Sitemap submission (Sitemaps → enter sitemap URL → Submit) follows the same shape: fill the path, human submits."

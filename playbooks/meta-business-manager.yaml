@@ -1,0 +1,49 @@
+# Playbook: Meta Business Manager admin chores
+# The recurring gauntlet: adding people, requesting asset access, starting
+# business verification — long React forms where one wrong click has
+# account-level consequences. Form Killer fills; the human commits.
+name: meta-business-manager
+title: "Set up Meta Business Manager"
+version: 1
+hosts:
+  - "business.facebook.com"
+  - "business.meta.com"
+purpose: >
+  Prepare Business Manager changes (people, partners, assets) up to — never
+  including — the confirming click.
+inputs:
+  - key: person_email
+    label: "Email of the person being added / invited"
+  - key: business_name
+    label: "Business name (verification forms)"
+  - key: business_address
+    label: "Business address (verification forms)"
+  - key: business_phone
+    label: "Business phone (verification forms)"
+steps:
+  - id: add-person
+    action: fill
+    note: "Business Settings → People → Add. Fill the invite form."
+    fields:
+      - intent: "email address"
+        label_patterns: ["email address", "email"]
+        value: "{{person_email}}"
+    human_step: "Assign the role toggles yourself (access levels are a judgement call) and click Next / Send invitation."
+  - id: verification-details
+    action: fill
+    note: "Business info / verification forms."
+    fields:
+      - intent: "legal business name"
+        label_patterns: ["business name", "legal business name"]
+        value: "{{business_name}}"
+      - intent: "business address"
+        label_patterns: ["address"]
+        value: "{{business_address}}"
+      - intent: "business phone"
+        label_patterns: ["phone"]
+        value: "{{business_phone}}"
+    human_step: "Submit for verification — and any document upload is file-classified: always manual."
+torture_notes:
+  - "Meta re-renders these forms constantly; React-safe fill + value-stuck verification is the whole game."
+  - "2FA challenges and password re-prompts are sensitive-classified: the extension never touches them."
+  - "Role/permission toggles are deliberately left to the human — wrong access grants are the expensive mistake."

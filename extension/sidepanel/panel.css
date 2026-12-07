@@ -1,0 +1,61 @@
+body { font-family: system-ui, sans-serif; margin: 12px; color: #14231a; }
+.lockup { display: flex; align-items: center; gap: 10px; }
+.lockup img { border-radius: 8px; }
+.lockup h1 { font-size: 19px; margin: 0; letter-spacing: -0.01em; }
+.tagline { margin: 1px 0 0; font-size: 12.5px; color: #52525b; }
+h2 { font-size: 14px; margin: 14px 0 6px; }
+.rule { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 8px; font-size: 13px; margin-top: 10px; }
+.back { background: none; color: #14231a; border: 1px solid #d4d4d8; padding: 6px 10px; font-size: 12.5px; margin: 4px 0 8px; }
+.done-banner { background: #f0fdf4; border: 1px solid #16a34a; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; font-weight: 600; margin: 10px 0; }
+.done-banner.warn { background: #fffbeb; border-color: #f59e0b; }
+footer .utility { font-size: 13px; margin-bottom: 4px; }
+footer .utility a { color: #14231a; font-weight: 600; }
+button.busy { opacity: 0.65; cursor: progress; }
+.field select, .field input[type="date"] { width: 100%; box-sizing: border-box; padding: 6px; margin: 0; }
+.field .radio-opts { display: flex; flex-direction: column; gap: 4px; }
+.field .radio-opts label { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 400; margin: 0; }
+button { background: #14231a; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+button:hover { opacity: 0.92; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #f59e0b; outline-offset: 1px; }
+select, input[type="text"], input[type="password"] { width: 100%; box-sizing: border-box; padding: 7px; margin: 4px 0 8px; border: 1px solid #d4d4d8; border-radius: 8px; }
+.lbl { display: block; font-size: 13px; font-weight: 600; margin: 6px 0 2px; }
+.hint { font-size: 12px; color: #52525b; }
+.field { border: 1px solid #d4d4d8; border-radius: 8px; padding: 8px; margin: 6px 0; }
+.field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.field input { width: 100%; box-sizing: border-box; padding: 6px; }
+.step { border: 1px solid #d4d4d8; border-radius: 8px; padding: 8px; margin: 6px 0; }
+.step.done { border-color: #16a34a; background: #f0fdf4; }
+.step h3 { font-size: 13px; margin: 0 0 4px; }
+.step h3 .tick { color: #16a34a; }
+.step .human { font-size: 12px; font-weight: 600; }
+.step .unmatched { color: #b45309; font-size: 12px; }
+.step .mark-done { background: #e4e4e7; color: #14231a; padding: 5px 10px; font-size: 12px; margin-top: 4px; }
+.progress-meta { font-size: 12px; font-weight: 600; margin: 8px 0 3px; }
+.progress-track { height: 6px; background: #e4e4e7; border-radius: 3px; overflow: hidden; }
+#pb-progress-bar { height: 100%; width: 0; background: #16a34a; transition: width 0.25s ease; }
+.choice { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #d4d4d8; border-radius: 8px; padding: 9px; margin: 6px 0; font-size: 13px; cursor: pointer; }
+.choice input { margin-top: 2px; }
+.choice em { color: #16a34a; font-style: normal; font-weight: 600; }
+#byok-fields { border-left: 3px solid #f59e0b; padding-left: 10px; margin: 6px 0 10px; }
+.onboard { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.onboard button { width: 100%; }
+#capture-page { background: #e4e4e7; color: #14231a; }
+#human-steps li { font-size: 13px; }
+#status { font-size: 13px; min-height: 18px; }
+footer { font-size: 12px; color: #52525b; margin-top: 16px; }
+
+#advanced-toggle { background: none; color: #14231a; border: 1px solid #d4d4d8; padding: 6px 10px; font-size: 12.5px; margin: 8px 0 4px; }
+#advanced { border: 1px dashed #d4d4d8; border-radius: 8px; padding: 8px; margin: 4px 0 8px; }
+details.diff { margin: 6px 0; font-size: 13px; }
+details.diff summary { cursor: pointer; font-weight: 600; font-size: 12.5px; color: #52525b; }
+
+.view-title { font-size: 17px; margin: 4px 0 6px; }
+.own-note { background: #fffbeb; border: 1px solid #d97706; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.cb-group .cb-row { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 4px 0; }
+.cb-group .cb-row input { width: auto; }
+
+#fill-done { position: sticky; bottom: 8px; z-index: 2; }
+
+.upgrade-note { border: 1px solid #d4d4d8; border-radius: 8px; padding: 8px 10px; margin: 10px 0; }
+.upgrade-note .hint { margin: 0; }
+#settings-details { margin-top: 18px; border-top: 1px solid #e4e4e7; padding-top: 6px; }

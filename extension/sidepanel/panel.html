@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Form Killer</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="lockup">
+    <img src="../icons/icon48.png" alt="" width="34" height="34">
+    <div>
+      <h1>Form Killer</h1>
+      <p class="tagline">It does the typing. You make the final click.</p>
+    </div>
+  </header>
+  <p class="rule">I never submit, save, or pay — the last click on any form is always yours.</p>
+
+  <p id="status" role="status"></p>
+  <p id="status-detail" class="hint" hidden></p>
+
+  <!-- HOME: the one list. Picking something leads into its flow, in place. -->
+  <section id="view-home">
+    <h2>What do you want to do?</h2>
+    <label class="lbl" for="pb-select">Choose a task</label>
+    <select id="pb-select"></select>
+    <div id="fill-frontdoor">
+      <div id="profile-gate" hidden>
+        <h2 id="gate-title">First, your details</h2>
+        <p>Form Killer fills forms with your saved details — and you haven't saved any yet. Add them once, and this form, and every form after it, fills itself.</p>
+        <button id="gate-setup" type="button">Add your details</button>
+        <p class="hint"><a href="#" id="gate-manual">I'll type the values in by hand this time</a></p>
+      </div>
+      <h2 class="view-title">Fill out this stupid form</h2>
+      <p class="hint">First step: scan this page. Form Killer finds the fields and drops in your saved details — you check them, press Fill, and the final click stays yours.</p>
+      <p id="own-page-note" class="own-note" hidden>This is Form Killer's own page — there's nothing to fill here. Switch to the tab with your form, then scan.</p>
+      <button id="scan" type="button">Scan this page</button>
+      <div id="fields-wrap" hidden>
+        <h2>Fields found</h2>
+        <div id="fields"></div>
+        <button id="fill" type="button">Fill these fields</button>
+        <div id="fill-done" class="done-banner" hidden></div>
+      </div>
+      <section id="human-wrap" hidden>
+        <h2>Yours to press — I never touch these</h2>
+        <ul id="human-steps"></ul>
+      </section>
+      <div id="planner-wrap">
+        <h2 id="planner-title">Need help mapping a tricky form?</h2>
+        <input id="goal" type="text" placeholder="Goal in plain words, e.g. claim this listing">
+        <button id="ask-planner" type="button">Ask the planner to map it</button>
+        <p class="hint" id="planner-mode-note">Planner is off in "On this computer" mode — switch in Settings if you want it.</p>
+      </div>
+    </div>
+    <div id="pb-workspace" hidden>
+      <p id="pb-hosts" class="hint"></p>
+      <div id="pb-inputs"></div>
+      <div id="pb-progress" hidden>
+        <div class="progress-meta"><span id="pb-progress-text"></span></div>
+        <div class="progress-track"><div id="pb-progress-bar"></div></div>
+      </div>
+      <div id="pb-steps"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" hidden>
+    <button type="button" class="back" data-back>← Back to the list</button>
+    <h2>How should Form Killer think?</h2>
+    <div id="settings-done" class="done-banner" hidden></div>
+    <label class="choice">
+      <input type="radio" name="mode" value="local" checked>
+      <span><strong>On this computer</strong> — free, and private. Tasks and form-matching run right here; nothing leaves your browser. <em>(Recommended)</em></span>
+    </label>
+    <label class="choice">
+      <input type="radio" name="mode" value="hosted">
+      <span><strong>Form Killer hosted</strong> — $19/mo. <strong>Our AI figures out messy, unfamiliar forms for you</strong> — the ones the free mode hasn't seen — with zero setup and no key of your own.</span>
+    </label>
+    <details class="diff">
+      <summary>What's the difference?</summary>
+      <p class="hint"><strong>On this computer</strong> handles the tasks and forms it knows, instantly and privately, for free. <strong>Hosted</strong> adds an AI planner on our side: show it a form it has never seen and it works out which box wants what, the way a person would. Same never-submit rule either way.</p>
+    </details>
+    <div class="upgrade-note">
+      <p class="hint"><strong>Want the messy forms handled too?</strong> Form Killer hosted is the upgrade: our AI figures out unfamiliar forms the free mode hasn't seen — pick "Form Killer hosted" above. Same never-submit rule. <strong>Founding 1,000:</strong> the first 1,000 hosted subscribers pay $9/mo ($90/yr), locked at that price for as long as they stay subscribed — list price is $19/mo once the 1,000 are gone.</p>
+    </div>
+    <button id="advanced-toggle" type="button" aria-expanded="false">Advanced ▸</button>
+    <div id="advanced" hidden>
+    <label class="choice">
+      <input type="radio" name="mode" value="byok">
+      <span><strong>Use my own AI key</strong> — for tinkerers. Your own model account pays for the planner; your key stays in this browser.</span>
+    </label>
+    <div id="byok-fields" hidden>
+      <label class="lbl" for="byok-key">Your API key</label>
+      <input id="byok-key" type="password" placeholder="Stored in this browser only">
+      <label class="lbl" for="byok-endpoint">Planner endpoint</label>
+      <input id="byok-endpoint" type="text" placeholder="https://formkiller.app/api/fill-plan">
+      <p class="hint">Your key is sent only to this endpoint, only when you ask the planner to map a form.</p>
+    </div>
+    </div>
+    <button id="settings-save" type="button">Save settings</button>
+    <div id="settings-details">
+      <h2>Your details</h2>
+
+    <p class="hint">The details Form Killer fills with. Stored only in this browser — never uploaded in local mode.</p>
+    <p class="hint"><strong>All fields are optional</strong> — fill in what you like. The more you add, the more Form Killer can fill for you.</p>
+    <p class="hint">You only need to do this once — Form Killer remembers your details and fills them on every form after this one.</p>
+    <div id="details-done" class="done-banner" hidden></div>
+    <div class="onboard">
+      <button id="open-setup" type="button">Open the setup page</button>
+      <button id="capture-page" type="button">Capture from this page</button>
+      <p class="hint">Two ways in: type your details once, or capture them from any form Chrome just filled. (Chrome can't autofill extension pages.)</p>
+    </div>
+    <div id="capture-wrap" hidden>
+      <h2>Captured from the page</h2>
+      <div id="capture-list"></div>
+      <button id="capture-save" type="button">Save captured details</button>
+    </div>
+    <div id="profile-fields"></div>
+    <button id="profile-save" type="button">Save profile</button>
+    <button id="profile-clear" type="button">Clear</button>
+    </div>
+  </section>
+
+
+  <footer>
+    <p class="utility"><a href="#" id="link-settings">Settings</a></p>
+    <p>Local mode: nothing leaves your browser. Tasks ship with the extension.</p>
+  </footer>
+
+  <script src="../lib/mapper.js"></script>
+  <script src="../lib/playbooks-data.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
