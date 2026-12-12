@@ -19,7 +19,7 @@
 
 - **Name:** Form Killer — fills forms, never submits
 - **Summary:** Form Killer does the typing in the admin screens that eat your day — claim flows, Meta Business Manager, Google Cloud, Search Console — inside your own logged-in session, and always stops before Submit, Save, or Pay. The final click is always yours. Hosted tier: Founding 1,000 — the first 1,000 subscribers pay $9/mo, locked for as long as they stay subscribed (list $19/mo).
-- **Permissions justification:** `activeTab` + `scripting` (fill only the tab you're looking at), `storage` (your profile/settings, in your browser), `sidePanel` (the UI), optional host access (only when you run it on a site). No data collection; no analytics in v1.
+- **Permissions justification:** `activeTab` (fill only the tab you're looking at), `storage` (your profile/settings, in your browser), `sidePanel` (the UI). The fill script is the declared content script (matches https pages only); no `scripting` permission and no optional host permissions are requested (removed in 0.1.1). No data collection; no analytics in v1.
 
 ## What the GO unlocks, step by step
 
